@@ -1,0 +1,18 @@
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Block direct access to hidden files and environment files
+    RewriteRule (^|/)\. - [F,L]
+    RewriteRule ^(\.env|composer\.(json|lock)|package\.json|webpack\..*)$ - [F,L,NC]
+
+    # Route all non-file/non-directory requests to front controller
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ index.php [QSA,L]
+</IfModule>
+
+<FilesMatch "^(\.env|composer\.(json|lock)|artisan|\.gitignore)$">
+    Require all denied
+</FilesMatch>
